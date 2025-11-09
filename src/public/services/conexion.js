@@ -23,3 +23,19 @@ export async function conectar() {
         throw error;
     }
 }
+
+export async function ConsultarProductos() {
+    const cliente = new Client(config);
+    try {
+        await cliente.connect();
+        console.log('Executing query: SELECT * FROM productos');
+        const resultado = await cliente.query('SELECT * FROM productos');
+        console.log('Productos consultados:', resultado.rows);
+        return resultado.rows;
+    } catch (error) {
+        console.error('Error al consultar productos:', error);
+        throw error; 
+    } finally {
+        await cliente.end();
+    }
+}
